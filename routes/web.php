@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FirstController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,6 +28,12 @@ Route::get('/about', function(){
     return view('about');
 })->name('about');
 
-Route::get('/store', function(){
-    return view('store');
-})->name('store');
+Route::get('/store', [StoreController::class, 'show'])->name('store');
+
+Route::put('/product/update/{product_id}', [StoreController::class, 'update_product'])->name('update_product');
+
+// help
+Route::get('/product/create', [StoreController::class, 'product_insert_form'])->name('insert-form');
+Route::get('/product/edit/{id}', [StoreController::class, 'product_edit_form'])->name('edit-form');
+Route::post('/products/insert', [StoreController::class, 'insert_product'])->name('insert_product');
+Route::delete('/product/delete/{product_id}', [StoreController::class, 'delete_product'])->name('delete_product');
